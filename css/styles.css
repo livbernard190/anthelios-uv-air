@@ -1456,3 +1456,15 @@ a:hover { color: var(--navy); }
   .club-text { padding: 80px clamp(40px, 6vw, 110px) 80px clamp(32px, 4vw, 72px); max-width: 860px; }
   .club-logo { width: 150px; }
 }
+
+/* Live map (Leaflet) */
+.map--live { background: #eef1f4; z-index: 0; }
+.map--live .leaflet-container, .map--live.leaflet-container { font-family: "Poppins", sans-serif; }
+.map-pin {
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; line-height: 1;
+}
+.map-pin--store { background: var(--blue); color: var(--navy); box-shadow: 0 2px 6px rgba(31, 42, 68, 0.25); }
+.map-pin--sol { background: var(--navy); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(31, 42, 68, 0.35); }
+.map-credit { margin: 8px 0 0; font-size: 11px; color: var(--grey); }
+.map-credit a { color: var(--grey); }

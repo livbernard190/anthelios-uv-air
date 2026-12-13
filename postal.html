@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your postcard to the future · Anthelios UV Air (prototype)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Academic concept prototype: write a postcard to your future self. No data is stored or sent.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23009EE2'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/postcard-front.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="site-top">
+    <p class="proto-banner" role="note">Concept prototype · Academic project (L'Oréal Live Case). Not an official La Roche-Posay website.</p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Anthelios UV Air, home"><span class="brand-square" aria-hidden="true"></span>ANTHELIOS UV AIR</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html#uv">Your UV today</a></li>
+            <li><a href="index.html#advice">The advice</a></li>
+            <li><a href="postal.html" aria-current="page">Your postcard</a></li>
+            <li><a href="index.html#buy">Where to buy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main" class="postal-main">
+    <div class="wrap">
+
+      <ol class="steps" id="steps" aria-label="Steps">
+        <li aria-current="step"><span class="step-num">1</span>Write</li>
+        <li><span class="step-num">2</span>Send</li>
+        <li><span class="step-num">3</span>See you soon</li>
+      </ol>
+
+      <div class="postal-flow" id="flow" data-step="1">
+
+        <div class="postal-head" id="postal-head">
+          <h1>A postcard to your future self</h1>
+          <p>Today is just an ordinary Tuesday. In three months, it will be one too. And the UV will still be there.</p>
+        </div>
+
+        <div class="postal-grid" id="compose">
+          <!-- The postcard -->
+          <div class="card-col">
+            <div class="postcard" id="postcard">
+              <div class="postcard-inner">
+                <div class="pc-face pc-front" id="pc-front" role="group" aria-label="Front of the postcard">
+                  <div class="pc-photo">
+                    <span class="pc-photo-fallback" aria-hidden="true">Madrid</span>
+                    <img
+                      src="img/postcard-front.jpg"
+                      width="741" height="460"
+                      alt="Illustration of a sunny Madrid street on a Tuesday morning: a café terrace, iron balconies, a domed tower and a woman walking with a coffee">
+                  </div>
+                  <p class="pc-caption">A postcard from an ordinary Tuesday</p>
+                </div>
+
+                <div class="pc-face pc-back" id="pc-back" role="group" aria-label="Back of the postcard" aria-hidden="true">
+                  <div class="pc-msg-col">
+                    <p class="pc-printed">A Postcard from Tuesday · You can't feel it. But it's there.</p>
+                    <p class="pc-msg" id="pc-msg">Dear future me,</p>
+                    <p class="pc-sign is-empty" id="pc-sign">your signature</p>
+                  </div>
+                  <span class="pc-divider" aria-hidden="true"></span>
+                  <div class="pc-addr-col">
+                    <div class="pc-stamp-row">
+                      <div class="pc-postmark" id="pc-postmark">
+                        <span class="pm-city">MADRID</span>
+                        <span class="pm-line" id="pm-weekday">Tuesday,</span>
+                        <span class="pm-line" id="pm-daymonth">12 December</span>
+                        <span class="pm-line" id="pm-year">2026</span>
+                      </div>
+                      <div class="pc-stamp" aria-hidden="true">
+                        <div class="pc-stamp-inner">
+                          <span class="pc-stamp-temp">13°</span>
+                          <span class="pc-stamp-txt">UV AIR</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pc-address">
+                      <p class="pc-to">To: <span>my future self</span></p>
+                      <p aria-hidden="true"></p>
+                      <p aria-hidden="true"></p>
+                    </div>
+                    <div class="pc-brand-row">
+                      <img class="pc-logo" src="img/lrp-logo.png" width="538" height="245" alt="La Roche-Posay, Laboratoire Dermatologique">
+                      <p class="pc-brandline">Anthelios UV Air · SPF50+</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flip-row">
+              <button class="btn btn-outline" type="button" id="flip-btn" aria-controls="postcard">Flip it over</button>
+            </div>
+            <p class="visually-hidden" id="flip-status" aria-live="polite"></p>
+          </div>
+
+          <!-- Step panels -->
+          <div class="panel">
+
+            <!-- STEP 1 -->
+            <form class="step-panel" id="form-write" data-panel="1" novalidate>
+              <h2 class="visually-hidden step-title" id="title-1" tabindex="-1">Step 1: write your postcard</h2>
+              <div class="field">
+                <label for="msg">Your message</label>
+                <textarea class="textarea" id="msg" name="msg" maxlength="240" rows="6" placeholder="Dear future me," aria-describedby="msg-count msg-error">Dear future me,
+</textarea>
+                <div class="field-meta">
+                  <p class="error" id="msg-error"></p>
+                  <span class="counter" id="msg-count" ><span id="msg-count-n">17</span>/240<span class="visually-hidden"> characters</span></span>
+                </div>
+              </div>
+
+              <p class="chips-label" id="chips-label">Need some inspiration? Tap an idea:</p>
+              <div class="chips" role="group" aria-labelledby="chips-label">
+                <button type="button" class="chip" data-insert="Today the UV was at…">Today the UV was at…</button>
+                <button type="button" class="chip" data-insert="This morning I remembered…">This morning I remembered…</button>
+                <button type="button" class="chip" data-insert="In three months I want to…">In three months I want to…</button>
+              </div>
+
+              <div class="field">
+                <label for="name">Your name (to sign it)</label>
+                <input class="input" type="text" id="name" name="name" maxlength="30" autocomplete="given-name" autocapitalize="words">
+              </div>
+
+              <div class="actions">
+                <button class="btn" type="submit">Continue</button>
+              </div>
+            </form>
+
+            <!-- STEP 2 -->
+            <form class="step-panel" id="form-send" data-panel="2" novalidate hidden>
+              <h2 class="section-title step-title" id="title-2" tabindex="-1">Send your postcard</h2>
+
+              <div class="field">
+                <label for="email">Which email should we send it to?</label>
+                <input class="input" type="email" id="email" name="email" inputmode="email" autocomplete="off" spellcheck="false" required aria-describedby="email-note email-error">
+                <p class="error" id="email-error"></p>
+                <p class="note" id="email-note"><span class="sq" aria-hidden="true"></span>Prototype: no data is stored or sent.</p>
+              </div>
+
+              <div class="delivery" role="status">
+                <p class="delivery-main">Your postcard will arrive on <strong id="delivery-date">…</strong>.</p>
+                <p class="delivery-sub">That day, check the UV before you head out.</p>
+              </div>
+
+              <label class="check" for="consent">
+                <input type="checkbox" id="consent" name="consent" required aria-describedby="consent-error">
+                <span>I agree to receive my postcard by email on that date.</span>
+              </label>
+              <p class="error" id="consent-error" style="margin:-16px 0 20px"></p>
+
+              <div class="actions">
+                <button class="btn" type="submit">Send to the future</button>
+                <button class="btn btn-ghost" type="button" id="back-btn">Back</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <section class="step-panel done" id="done" data-panel="3" hidden aria-labelledby="title-3">
+          <div class="envelope-scene" aria-hidden="true">
+            <div class="envelope">
+              <div class="env-back"></div>
+              <div class="env-flap"></div>
+              <div class="env-letter">
+                <p class="el-msg" id="el-msg"></p>
+                <span class="el-div"></span>
+                <span class="el-stamp"></span>
+              </div>
+              <div class="env-front"></div>
+              <span class="env-seal"></span>
+            </div>
+          </div>
+
+          <h2 class="step-title" id="title-3" tabindex="-1">Your postcard is on its way.</h2>
+          <p class="campaign-line">See you in <span id="delivery-month">March</span>.</p>
+
+          <article class="email-mock" aria-labelledby="mock-title">
+            <h3 class="email-mock-title" id="mock-title"><span class="sq" aria-hidden="true"></span>This is how it will arrive</h3>
+            <dl class="email-meta">
+              <div><dt>From</dt><dd>The Postcard Office · Anthelios UV Air</dd></div>
+              <div><dt>To</dt><dd id="mock-to"></dd></div>
+              <div><dt>Date</dt><dd id="mock-date"></dd></div>
+              <div><dt>Subject</dt><dd class="subject" id="mock-subject"></dd></div>
+            </dl>
+            <div class="email-body">
+              <p class="email-msg" id="mock-msg"></p>
+              <p class="email-sign" id="mock-sign"></p>
+            </div>
+            <p class="email-uv">Today, the UV in Madrid is <strong id="mock-uv">…</strong>. <em>You can't feel it. But it's there.</em></p>
+            <p class="email-foot">In the real version, this will show the live UV on the day of delivery.</p>
+          </article>
+
+          <figure class="kit">
+            <img src="img/postcard-kit.jpg" width="1600" height="893" loading="lazy" alt="The postcard kit laid out on travertine: an Anthelios UV Air SPF50+ bottle and box, the Madrid postcard, a pale blue envelope and an Anthelios SPF50+ sample sachet">
+            <figcaption>
+              <span class="kit-title"><span class="sq" aria-hidden="true"></span>Prefer it on paper?</span>
+              Pick up the printed postcard kit at your nearest Postcard Office: the card, an envelope and an Anthelios UV Air SPF50+ sample.
+              <a href="index.html#buy">Find a Postcard Office</a>
+            </figcaption>
+          </figure>
+
+          <div class="actions">
+            <button class="btn" type="button" id="again-btn">Write another</button>
+            <a class="btn btn-outline" href="index.html#uv">See today's UV</a>
+          </div>
+          <p class="share">Share your Tuesday with <strong>#APostcardFromTuesday</strong></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><span class="sq" aria-hidden="true"></span>ANTHELIOS UV AIR · A POSTCARD FROM TUESDAY</p>
+      <p class="footer-disclaimer">Concept prototype created by students for an academic project. Not affiliated with or endorsed by L'Oréal or La Roche-Posay.</p>
+      <p>Team 8 · L'Oréal Live Case · 2026</p>
+      <p>UV data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/postal.js"></script>
+</body>
+</html>

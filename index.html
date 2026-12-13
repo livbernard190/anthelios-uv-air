@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anthelios UV Air · Your UV today (prototype)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Academic concept prototype for the “A Postcard from Tuesday” campaign. Check today’s UV in Madrid.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23009EE2'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="site-top">
+    <p class="proto-banner" role="note">Concept prototype · Academic project (L'Oréal Live Case). Not an official La Roche-Posay website.</p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html" aria-label="Anthelios UV Air, home"><span class="brand-square" aria-hidden="true"></span>ANTHELIOS UV AIR</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="index.html#uv">Your UV today</a></li>
+            <li><a href="index.html#advice">The advice</a></li>
+            <li><a href="postal.html">Your postcard</a></li>
+            <li><a href="index.html#buy">Where to buy</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. YOUR UV TODAY -->
+    <section class="hero" id="uv" aria-labelledby="uv-title">
+      <div class="wrap hero-grid">
+        <div class="hero-head">
+          <p class="eyebrow"><span class="sq" aria-hidden="true"></span>A Postcard from Tuesday</p>
+          <h1 id="uv-title">Your UV today</h1>
+          <p class="hero-place">Madrid · <span id="uv-time">now</span></p>
+        </div>
+
+        <div class="feel">
+          <span class="feel-label">What you feel</span>
+          <span class="feel-value"><span id="temp-value">–</span><span class="visually-hidden"> degrees</span></span>
+        </div>
+
+        <div class="uv-square" id="uv-square" data-state="loading" aria-live="polite" aria-busy="true">
+          <p class="uv-label">What you don't feel</p>
+          <p class="uv-number"><small>UV</small><span id="uv-value">–</span></p>
+          <div class="uv-foot">
+            <p class="uv-level" id="uv-level">Loading…</p>
+            <p class="uv-max" id="uv-max"></p>
+          </div>
+        </div>
+
+        <p class="campaign-line">You can't feel it.<br>But it's there.</p>
+
+        <p class="source-line">
+          <span>Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
+          <span class="sample-note" id="uv-sample" hidden>Sample data</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. THE DERMATOLOGIST'S ADVICE -->
+    <section class="section" id="advice" aria-labelledby="advice-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="advice-title">The dermatologist's advice</h2>
+        <div class="consejo-grid">
+          <figure class="video reveal">
+            <div class="video-frame video-frame--vertical" id="video-frame">
+              <video id="derm-video" src="video/dermatologist.mp4" poster="img/dermatologist-poster.jpg" width="1080" height="1920" preload="metadata" playsinline aria-label="A dermatologist holding Anthelios UV Air SPF50+ shares one sun-protection rule"></video>
+              <button class="play-btn" type="button" id="play-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+                <span class="visually-hidden">Play the dermatologist's video</span>
+              </button>
+              <span class="video-duration" aria-hidden="true">0:06</span>
+            </div>
+            <figcaption>One rule, six seconds.</figcaption>
+          </figure>
+
+          <div class="reveal">
+            <p class="rule"><span>Temperature, you feel.</span><span>UV, you check.</span></p>
+            <ul class="squares-list">
+              <li>Check the UV index every morning, in spring and autumn too.</li>
+              <li>From UV 3 upwards, protect your skin.</li>
+              <li>Choose an SPF50+ you actually enjoy wearing every day.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRODUCT -->
+    <section class="section" id="product" aria-labelledby="product-title">
+      <div class="wrap product-grid">
+        <div class="product-visual product-visual--photo reveal">
+          <img src="img/product-drip.jpg" width="1100" height="1100" loading="lazy" alt="A bottle of Anthelios UV Air SPF50+ serum sunscreen against a soft blue sky">
+        </div>
+        <div class="reveal">
+          <h2 class="section-title" id="product-title">Anthelios UV Air SPF50+</h2>
+          <p class="product-claim">SPF50+. <span>As light as air.</span></p>
+          <ul class="squares-list lead">
+            <li>Serum texture you can't feel on your skin.</li>
+            <li>Very high protection for every day.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. POSTCARD -->
+    <section class="section teaser" id="postcard-teaser" aria-labelledby="teaser-title">
+      <div class="wrap teaser-grid">
+        <div class="teaser-visual teaser-visual--photo reveal">
+          <img src="img/postcard-mockup.jpg" width="1400" height="933" loading="lazy" alt="The campaign postcard: a sunny Madrid street on the front, and on the back the line “Querido yo del futuro” with the La Roche-Posay logo">
+        </div>
+        <div class="teaser-text reveal">
+          <h2 class="section-title" id="teaser-title">A Postcard from Tuesday</h2>
+          <p class="teaser-copy">Write to your future self. It will reach you in three months, to remind you that your skin remembers too.</p>
+          <a class="btn" href="postal.html">Write my postcard</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHERE TO BUY -->
+    <section class="section" id="buy" aria-labelledby="buy-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="buy-title">Where to buy</h2>
+        <div class="buy-grid">
+          <div class="buy-col reveal">
+            <h3>Find your Postcard Office</h3>
+            <p class="muted small">Sample parapharmacies in Madrid. Names and addresses are fictional.</p>
+            <ol class="store-list">
+              <li class="store">
+                <div class="store-info"><span class="store-pin" aria-hidden="true">1</span><div><p class="store-name">Parapharmacy [Name]</p><p class="store-addr">[Street], Madrid · 300 m</p></div></div>
+                <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/parafarmacia/@40.4168,-3.7038,15z" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to parapharmacy 1 (opens in a new tab)</span></a>
+              </li>
+              <li class="store">
+                <div class="store-info"><span class="store-pin" aria-hidden="true">2</span><div><p class="store-name">Parapharmacy [Name]</p><p class="store-addr">[Street], Madrid · 650 m</p></div></div>
+                <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/parafarmacia/@40.4168,-3.7038,15z" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to parapharmacy 2 (opens in a new tab)</span></a>
+              </li>
+              <li class="store">
+                <div class="store-info"><span class="store-pin" aria-hidden="true">3</span><div><p class="store-name">Parapharmacy [Name]</p><p class="store-addr">[Street], Madrid · 1.1 km</p></div></div>
+                <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/parafarmacia/@40.4168,-3.7038,15z" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to parapharmacy 3 (opens in a new tab)</span></a>
+              </li>
+              <li class="store">
+                <div class="store-info"><span class="store-pin" aria-hidden="true">4</span><div><p class="store-name">Parapharmacy [Name]</p><p class="store-addr">[Street], Madrid · 1.6 km</p></div></div>
+                <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/parafarmacia/@40.4168,-3.7038,15z" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to parapharmacy 4 (opens in a new tab)</span></a>
+              </li>
+            </ol>
+
+            <div class="map" role="img" aria-label="Sample map showing the four parapharmacies near central Madrid">
+              <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="320" height="200" fill="#F7F9FB"/>
+                <rect x="196" y="118" width="74" height="52" fill="#E3F1E6"/>
+                <path d="M0 150 C 60 140, 110 170, 170 155 S 280 120, 320 128" fill="none" stroke="#D6ECF8" stroke-width="10"/>
+                <g stroke="#E1E6EB" stroke-width="7" fill="none" stroke-linecap="square">
+                  <path d="M0 52 H320"/><path d="M0 104 H320"/><path d="M40 0 V200"/><path d="M128 0 V200"/><path d="M226 0 V200"/>
+                  <path d="M0 0 L190 200"/><path d="M320 20 L150 200"/>
+                </g>
+                <g stroke="#EDF0F3" stroke-width="3" fill="none">
+                  <path d="M0 26 H320"/><path d="M0 78 H320"/><path d="M0 178 H320"/><path d="M84 0 V200"/><path d="M178 0 V200"/><path d="M276 0 V200"/>
+                </g>
+                <g font-family="Poppins, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+                  <rect x="140" y="88" width="20" height="20" fill="#1F2A44"/>
+                  <circle cx="150" cy="98" r="3" fill="#fff"/>
+                  <rect x="164" y="64" width="18" height="18" fill="#009EE2"/><text x="173" y="77" fill="#1F2A44">1</text>
+                  <rect x="96" y="118" width="18" height="18" fill="#009EE2"/><text x="105" y="131" fill="#1F2A44">2</text>
+                  <rect x="236" y="40" width="18" height="18" fill="#009EE2"/><text x="245" y="53" fill="#1F2A44">3</text>
+                  <rect x="52" y="34" width="18" height="18" fill="#009EE2"/><text x="61" y="47" fill="#1F2A44">4</text>
+                </g>
+              </svg>
+              <span class="visual-tag map-tag" aria-hidden="true">Sample map</span>
+            </div>
+          </div>
+
+          <div class="buy-col reveal">
+            <div class="online-box">
+              <img class="online-product" src="img/product-duo.jpg" width="1000" height="1000" loading="lazy" alt="Two bottles of Anthelios UV Air SPF50+ serum sunscreen, original and Medium Natural tint">
+              <h3>Buy it online</h3>
+              <p class="muted">Anthelios UV Air SPF50+ on the brand's online store.</p>
+              <a class="btn btn-block" href="https://www.laroche-posay.es" target="_blank" rel="noopener">Buy online<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HASHTAGS -->
+    <section class="section" aria-labelledby="tags-title">
+      <div class="wrap">
+        <h2 class="section-title reveal" id="tags-title">Share it</h2>
+        <ul class="tags reveal">
+          <li>
+            <div class="tag-tile" style="background-image:url('img/poster-square.jpg')" role="img" aria-label="Campaign bus-shelter poster: 13° · UV 6, with a woman enjoying the winter sun"></div>
+            <p>#YouCantFeelIt</p>
+          </li>
+          <li>
+            <div class="tag-tile" style="background-image:url('img/postcard-front.jpg')" role="img" aria-label="Postcard illustration of a sunny Madrid street on a Tuesday morning"></div>
+            <p>#APostcardFromTuesday</p>
+          </li>
+          <li>
+            <div class="tag-tile tag-tile--water" style="background-image:url('img/spring-water.jpg')" role="img" aria-label="Clear spring water flowing over pale rock, with the words: See you in November"><span class="campaign-line" aria-hidden="true">See you in November.</span></div>
+            <p>#SeeYouInNovember</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><span class="sq" aria-hidden="true"></span>ANTHELIOS UV AIR · A POSTCARD FROM TUESDAY</p>
+      <p class="footer-disclaimer">Concept prototype created by students for an academic project. Not affiliated with or endorsed by L'Oréal or La Roche-Posay.</p>
+      <p>Team 8 · L'Oréal Live Case · 2026</p>
+      <p>UV data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

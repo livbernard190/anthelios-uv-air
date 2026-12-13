@@ -36,7 +36,14 @@
 
   /* ---------- Dates ---------- */
   var today = L.madridToday();
-  var delivery = L.addMonths(today, 3);
+  // Every postcard arrives on the first Tuesday of the coming November:
+  // "Nos vemos en noviembre", when the sun feels gone but the UV is still there.
+  function firstTuesdayOfNovember(t) {
+    var y = t.m < 11 ? t.y : t.y + 1;
+    var dow = new Date(Date.UTC(y, 10, 1)).getUTCDay(); // 0 = Sunday, 2 = Tuesday
+    return { y: y, m: 11, d: 1 + ((2 - dow + 7) % 7) };
+  }
+  var delivery = firstTuesdayOfNovember(today);
   var tp = L.formatParts(today);
   $("pm-weekday").textContent = tp.weekday + ",";
   $("pm-daymonth").textContent = tp.dayMonth;

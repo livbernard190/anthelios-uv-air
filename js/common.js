@@ -60,7 +60,8 @@
   /* ---------- UV ---------- */
 
   var API = "https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038" +
-    "&current=temperature_2m,uv_index&daily=uv_index_max&timezone=Europe%2FMadrid";
+    "&current=temperature_2m,uv_index,weather_code,is_day&hourly=uv_index,temperature_2m" +
+    "&daily=uv_index_max&forecast_days=1&timezone=Europe%2FMadrid";
 
   var FALLBACK = { temp: 14, uv: 6, uvMax: null, live: false };
 
@@ -88,10 +89,21 @@
           throw new Error("Incomplete response");
         }
         var max = data.daily && data.daily.uv_index_max && data.daily.uv_index_max[0];
+        var hours = [];
+        var hr = data.hourly || {};
+        (hr.time || []).forEach(function (iso, i) {
+          var h = parseInt(iso.slice(11, 13), 10);
+          if (h >= 8 && h <= 19 && typeof hr.uv_index[i] === "number") {
+            hours.push({ h: h, uv: Math.max(0, Math.round(hr.uv_index[i])) });
+          }
+        });
         return {
           temp: Math.round(cur.temperature_2m),
           uv: Math.max(0, Math.round(cur.uv_index)),
           uvMax: typeof max === "number" ? Math.max(0, Math.round(max)) : null,
+          code: typeof cur.weather_code === "number" ? cur.weather_code : null,
+          isDay: cur.is_day !== 0,
+          hours: hours,
           live: true
         };
       })

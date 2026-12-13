@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=202612131632">
+  <link rel="stylesheet" href="css/styles.css?v=202612131637">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -101,34 +101,51 @@
     </section>
 
     <!-- 1. YOUR UV TODAY -->
-    <section class="hero" id="uv" aria-labelledby="uv-title">
-      <div class="wrap hero-grid">
-        <div class="hero-head">
-          <p class="eyebrow"><span class="sq" aria-hidden="true"></span>Live in Madrid</p>
-          <h2 class="uv-title" id="uv-title">Your UV today</h2>
-          <p class="hero-place">Madrid · <span id="uv-time">now</span></p>
-        </div>
+    <section class="section uvw-section" id="uv" aria-labelledby="uv-title">
+      <div class="wrap">
+        <h2 class="section-title" id="uv-title">Your UV today</h2>
 
-        <div class="feel">
-          <span class="feel-label">What you feel</span>
-          <span class="feel-value"><span id="temp-value">–</span><span class="visually-hidden"> degrees</span></span>
-        </div>
-
-        <div class="uv-square" id="uv-square" data-state="loading" aria-live="polite" aria-busy="true">
-          <p class="uv-label">What you don't feel</p>
-          <p class="uv-number"><small>UV</small><span id="uv-value">–</span></p>
-          <div class="uv-foot">
-            <p class="uv-level" id="uv-level">Loading…</p>
-            <p class="uv-max" id="uv-max"></p>
+        <div class="uvw" id="uvw" data-mode="example">
+          <div class="uvw-top">
+            <div>
+              <p class="uvw-place">Madrid</p>
+              <p class="uvw-time" id="uvw-time">Tuesday · 12:00</p>
+            </div>
+            <div class="uvw-tabs" role="group" aria-label="What to show">
+              <button type="button" class="uvw-tab" data-mode="example" aria-pressed="true">Spring Tuesday</button>
+              <button type="button" class="uvw-tab" data-mode="live" aria-pressed="false">Live now</button>
+            </div>
           </div>
+
+          <div class="uvw-main" aria-live="polite">
+            <div class="uvw-now">
+              <span class="uvw-icon" id="uvw-icon" aria-hidden="true"></span>
+              <div>
+                <p class="uvw-temp"><span id="uvw-temp">13°</span></p>
+                <p class="uvw-cond" id="uvw-cond">Sunny · feels mild</p>
+              </div>
+            </div>
+            <div class="uvw-uv" id="uvw-uvbox">
+              <p class="uvw-uv-label">UV index</p>
+              <p class="uvw-uv-num" id="uvw-uv">6</p>
+              <p class="uvw-uv-level" id="uvw-level">High</p>
+            </div>
+          </div>
+
+          <div class="uvw-scale" aria-hidden="true">
+            <span class="uvw-marker" id="uvw-marker" style="--pos: 0.545"></span>
+          </div>
+          <div class="uvw-scale-labels" aria-hidden="true">
+            <span>Low</span><span>Moderate</span><span>High</span><span>Very high</span><span>Extreme</span>
+          </div>
+
+          <ol class="uvw-hours" id="uvw-hours" aria-label="UV index by hour"></ol>
+
+          <p class="uvw-foot">
+            <span id="uvw-note">Example: a typical spring Tuesday in Madrid, 13° and UV 6. You can't feel it. But it's there.</span>
+            <span class="uvw-src">Live data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
+          </p>
         </div>
-
-        <p class="campaign-line">You can't feel it.<br>But it's there.</p>
-
-        <p class="source-line">
-          <span>Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span>
-          <span class="sample-note" id="uv-sample" hidden>Sample data</span>
-        </p>
       </div>
     </section>
 
@@ -266,9 +283,9 @@
     </div>
   </footer>
 
-  <script src="js/common.js?v=202612131632"></script>
+  <script src="js/common.js?v=202612131637"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-  <script src="js/map.js?v=202612131632"></script>
-  <script src="js/home.js?v=202612131632"></script>
+  <script src="js/map.js?v=202612131637"></script>
+  <script src="js/home.js?v=202612131637"></script>
 </body>
 </html>

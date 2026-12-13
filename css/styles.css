@@ -358,7 +358,8 @@ a:hover { color: var(--navy); }
 /* 1. Hero */
 .hero { padding: 40px 0 56px; }
 .hero-grid { display: grid; gap: 28px; }
-.hero h1 {
+.hero h1,
+.hero .uv-title {
   margin: 0;
   font-size: clamp(30px, 8.5vw, 56px);
   font-weight: 700;
@@ -1314,3 +1315,80 @@ a:hover { color: var(--navy); }
   .consejo-grid:has(.video-frame--vertical) { grid-template-columns: 0.8fr 1fr; }
   .video-frame--vertical { max-width: 380px; }
 }
+
+/* ==========================================================================
+   Campaign intro: "No se nota. Pero está." + 13° / 50+
+   ========================================================================== */
+.intro { padding: 44px 0 56px; }
+.intro + .hero { border-top: 1px solid var(--line); }
+.intro-grid { display: grid; gap: 40px; align-items: center; }
+.intro-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(48px, 13vw, 96px);
+  line-height: 0.98;
+  color: var(--navy);
+}
+.intro-translation {
+  margin: 14px 0 0;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--grey);
+}
+.intro-story { margin: 22px 0 28px; max-width: 46ch; font-size: 17px; line-height: 1.6; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.duo {
+  --water: #6ecae4;
+  --deep: #1f3a5f;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: start;
+  background: #fbfbfb;
+  border: 1px solid var(--line);
+  padding: clamp(28px, 7vw, 64px) clamp(12px, 3vw, 32px);
+}
+.duo-divider { align-self: stretch; background: #d6e6f2; }
+.duo-col {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; min-width: 0;
+}
+.duo-num {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(56px, 15vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.duo-col--water .duo-num { color: var(--water); }
+.duo-col--sun .duo-num { color: var(--deep); }
+.duo-icon {
+  width: clamp(26px, 6vw, 40px); height: auto;
+  margin-top: clamp(14px, 3vw, 26px);
+  fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.duo-col--water .duo-icon { stroke: var(--water); }
+.duo-col--sun .duo-icon { stroke: var(--deep); }
+.duo-cap {
+  margin-top: 12px;
+  max-width: 16ch;
+  min-height: 2.8em;
+  font-size: 12px; font-weight: 600; line-height: 1.4;
+  letter-spacing: 0.06em; color: var(--grey);
+}
+
+@media (min-width: 900px) {
+  .intro { padding: 72px 0 88px; }
+  .intro-grid { grid-template-columns: 1fr 1.05fr; column-gap: 72px; }
+  .duo-num { font-size: clamp(80px, 8.2vw, 116px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duo-col { animation: duoIn 0.9s var(--ease) both; }
+  .duo-col--sun { animation-delay: 0.35s; }
+  .duo-divider { animation: duoLine 0.9s var(--ease) 0.15s both; transform-origin: top; }
+}
+@keyframes duoIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes duoLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }

@@ -1465,6 +1465,9 @@ a:hover { color: var(--navy); }
   font-size: 12px; font-weight: 700; line-height: 1;
 }
 .map-pin--store { background: var(--blue); color: var(--navy); box-shadow: 0 2px 6px rgba(31, 42, 68, 0.25); }
-.map-pin--sol { background: var(--navy); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(31, 42, 68, 0.35); }
+.map-pin--sol { background: var(--navy); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(31, 42, 68, 0.4); }
+.map-tiles { filter: grayscale(1) brightness(1.06) contrast(0.92); }
+.map-legend { display: inline-flex; align-items: center; gap: 6px; }
+.map-legend-sol { width: 10px; height: 10px; border-radius: 50%; background: var(--navy); }
 .map-credit { margin: 8px 0 0; font-size: 11px; color: var(--grey); }
 .map-credit a { color: var(--grey); }

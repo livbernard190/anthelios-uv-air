@@ -1,5 +1,5 @@
 /* Home page: real map of the pharmacies listed in "Where to buy".
-   Map data © OpenStreetMap contributors, tiles © CARTO. */
+   Map data and tiles © OpenStreetMap contributors. */
 (function () {
   "use strict";
   var el = document.getElementById("store-map");
@@ -9,15 +9,16 @@
   var STORES = [{"n": "Farmacia Company", "lat": 40.4171489, "lon": -3.7025303}, {"n": "Antigua Farmacia de la Reina Madre", "lat": 40.415591, "lon": -3.7098018}, {"n": "Farmacia del Globo", "lat": 40.4125081, "lon": -3.699682}, {"n": "Farmacia Malasaña", "lat": 40.4241296, "lon": -3.7022544}];
 
   var map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: false });
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd", maxZoom: 19
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, className: "map-tiles"
   }).addTo(map);
 
-  function square(label, cls) {
-    return L.divIcon({ className: "map-pin " + cls, html: label, iconSize: [26, 26], iconAnchor: [13, 13] });
+  function square(label, cls, size) {
+    size = size || 26;
+    return L.divIcon({ className: "map-pin " + cls, html: label, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
   }
 
-  L.marker(SOL, { icon: square("", "map-pin--sol"), title: "Puerta del Sol", keyboard: false })
+  L.marker(SOL, { icon: square("", "map-pin--sol", 14), title: "Puerta del Sol", keyboard: false, zIndexOffset: -100 })
     .addTo(map).bindTooltip("Puerta del Sol", { direction: "top", offset: [0, -12] });
 
   var bounds = [SOL];

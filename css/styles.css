@@ -1320,7 +1320,8 @@ a:hover { color: var(--navy); }
    Campaign intro: "No se nota. Pero está." + 13° / 50+
    ========================================================================== */
 .intro { padding: 44px 0 56px; }
-.intro + .hero { border-top: 1px solid var(--line); }
+.intro + .hero,
+.club + .hero { border-top: 1px solid var(--line); }
 .intro-grid { display: grid; gap: 40px; align-items: center; }
 .intro-title {
   margin: 0;
@@ -1392,3 +1393,66 @@ a:hover { color: var(--navy); }
 }
 @keyframes duoIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes duoLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* 13° Morning Club */
+.club { background: #fcfcfc; border-top: 1px solid var(--line); }
+.club-grid { display: grid; }
+.club-visual img { display: block; width: 100%; height: auto; }
+.club-text { padding: 40px var(--pad) 56px; }
+.club-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.club-eyebrow {
+  margin: 6px 0 0;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: #2f6ea8;
+}
+.club-logo { width: 120px; height: auto; flex: none; }
+.club-num {
+  margin: 28px 0 18px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: clamp(96px, 26vw, 150px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: #2a9bd8;
+}
+.club-quote {
+  margin: 0;
+  padding: 4px 0 4px 24px;
+  border-left: 4px solid #2a9bd8;
+}
+.club-es {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.25;
+  color: #2f6ea8;
+}
+.club-tag {
+  margin: 18px 0 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.2;
+  color: #2a9bd8;
+}
+.club-en { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--grey); max-width: 60ch; }
+.club-fact {
+  margin-top: 40px;
+  padding: 22px 26px;
+  background: #ebf5fc;
+  border-radius: 10px;
+}
+.club-fact-label { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #2f6ea8; }
+.club-fact-text { margin: 0 0 6px; font-size: clamp(18px, 4.6vw, 22px); font-weight: 500; color: #2f6ea8; line-height: 1.35; }
+.club-fact-src { margin: 0; font-size: 13px; color: #2f6ea8; opacity: 0.85; }
+
+@media (min-width: 900px) {
+  .club-grid { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr); align-items: stretch; }
+  .club-visual { position: relative; }
+  .club-visual img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: right center; }
+  .club-text { padding: 80px clamp(40px, 6vw, 110px) 80px clamp(32px, 4vw, 72px); max-width: 860px; }
+  .club-logo { width: 150px; }
+}

@@ -64,7 +64,7 @@
       $("uvw-uv").textContent = d.uv;
       $("uvw-level").textContent = L.uvLevel(d.uv);
       $("uvw-uvbox").dataset.level = levelClass(d.uv);
-      $("uvw-marker").style.setProperty("--pos", Math.min(d.uv, 11) / 11);
+      $("uvw-marker").style.left = (Math.min(d.uv, 11) / 11 * 100).toFixed(1) + "%";
       $("uvw-note").textContent = d.note;
 
       var ol = $("uvw-hours");
